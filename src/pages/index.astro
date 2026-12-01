@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -10,7 +9,6 @@ import ProfileLinks from "@/components/ProfileLinks.astro";
 import PostTile from "@/components/PostTile.astro";
 import PhotoPileSort from "@/components/PhotoPileSort.tsx";
 import Highlight from "@/components/Highlight.tsx";
-import GlyphBackground from "@/components/GlyphBackground.tsx";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
@@ -35,9 +33,6 @@ const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
 <Layout>
-  <div class="glyph-bg" aria-hidden="true">
-    <GlyphBackground client:idle className="absolute inset-0 text-foreground" />
-  </div>
   <Header />
   <main
     id="main-content"
@@ -51,20 +46,6 @@ const homePath = getRelativeLocaleUrl(locale, "");
           <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
             Hey, I'm Fidan.
           </h1>
-          <a
-            target="_blank"
-            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-            class="inline-block"
-            aria-label="RSS Feed"
-            title="RSS Feed"
-          >
-            <IconRss
-              width={20}
-              height={20}
-              class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-            />
-            <span class="sr-only">RSS Feed</span>
-          </a>
 
           <p>
             I'm an AI engineer at the National AI Center of Azerbaijan, where I
@@ -85,7 +66,10 @@ const homePath = getRelativeLocaleUrl(locale, "");
           class="border-border mt-4 aspect-[4/3] w-full max-w-xs shrink-0 rounded-lg border object-cover shadow-sm md:mt-8 md:aspect-[4/5] md:w-64 md:object-[71%_50%]"
         />
       </div>
-      <p class="mt-8">I'm currently interested in:</p>
+      <p class="mt-8">
+        I'm curious how models learn useful representations and transfer
+        knowledge across domains. My current interests:
+      </p>
       <ul class="marker:text-accent mt-2 list-disc space-y-1.5 pl-5 sm:columns-2">
         <li><Highlight client:visible text="information retrieval" /></li>
         <li><Highlight client:visible text="graph neural networks" /></li>
@@ -104,19 +88,33 @@ const homePath = getRelativeLocaleUrl(locale, "");
         </LinkButton>, with small interactive pictures.
       </p>
       <p class="mt-6">
-        I graduated from Baku Higher Oil School with a bachelor's degree in
-        Process Automation Engineering, as a Presidential Scholar (top 0.06% in
-        the national university entrance exam). My thesis, ClimNODE, applied
-        Neural ODEs to climate dynamics under noisy observations. Before moving
-        into AI, I worked as a data analyst at AGA Group and mentored students
-        in data science.
+        Machine learning found me through mathematics. I placed second and third
+        at the national Mathematics Olympiads (2015 and 2018), then ranked 24th
+        out of about 67,000 students in Azerbaijan's national entrance exam,
+        which earned me the Presidential Scholarship. I studied Process
+        Automation Engineering at Baku Higher Oil School and graduated in June
+        2026 with a GPA of 90.71/100. My thesis, ClimNODE, applied Neural ODEs
+        to climate dynamics under noisy observations. Along the way I taught
+        myself algorithms and programming, and worked as a data analyst at AGA
+        Group.
       </p>
       <p class="mt-2">
-        Outside work, I led the Data Science Club at Baku Higher Oil School and
-        serve as the Azerbaijan ambassador for Women in Data Science. I have
-        also taken part in the Petnica Summer Institute of Machine Learning in
-        Serbia and the Future Energy Leaders Summer School in Beijing.
+        I learn best in a group, and I like passing things on. At Baku Higher
+        Oil School I led the Data Science Club and ran free weekly courses in
+        Python, mathematics and machine learning for two cohorts. I also
+        mentored 32 students at Lotfizadeh Technology Center and serve as the
+        Azerbaijan ambassador for Women in Data Science. Summer schools taught
+        me the most: Future Energy Leaders in Beijing, on a full scholarship,
+        and the Petnica Summer Institute of Machine Learning in Serbia, as the
+        only participant from Azerbaijan. My project there, on self-supervised
+        graph learning, became{" "}
+        <a
+          class="hover:text-accent underline decoration-dashed underline-offset-4"
+          href={getRelativeLocaleUrl(locale, "posts/jepa-for-proteins")}
+          >my first research blog post</a
+        >.
       </p>
+
       <p class="mt-5">
         I'm always happy to collaborate on these topics. Feel free to write to
         me at{" "}
@@ -178,16 +176,3 @@ const homePath = getRelativeLocaleUrl(locale, "");
     }
   });
 </script>
-
-<style>
-  /* A quiet field of letters behind the top of the page. Sits behind everything and fades out. */
-  .glyph-bg {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 34rem;
-    z-index: -10;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
-  }
-</style>
